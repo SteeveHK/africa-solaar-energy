@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Africa Solaar Energy</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,700;0,900;1,700;1,900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#0a2fff;--blue-dark:#0020cc;--yellow:#ffe600;--white:#ffffff;--off:#f5f5f3;--grey:#e8e8e6;--mid:#9a9a9a;--dark:#111111;--ink:#0a0a0a}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--blue)}
+.top-bar{background:var(--blue);color:#fff;text-align:center;padding:10px 24px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:500}
+.top-bar span{color:var(--yellow)}
+header{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:1px solid var(--grey);transition:box-shadow .3s}
+header.shadow{box-shadow:0 2px 20px rgba(0,0,0,.08)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:60px}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;letter-spacing:4px;text-transform:uppercase;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+.logo-dot{width:8px;height:8px;background:var(--yellow);border-radius:50%;box-shadow:0 0 0 2px var(--blue)}
+.nav-center{display:flex;gap:36px;list-style:none}
+.nav-center a{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:var(--ink);text-decoration:none;position:relative;padding:4px 0;transition:color .2s}
+.nav-center a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--blue);transition:width .25s}
+.nav-center a:hover{color:var(--blue)}
+.nav-center a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-cta{background:var(--blue);color:#fff;border:none;padding:10px 24px;font-family:'Barlow',sans-serif;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .25s}
+.nav-cta:hover{background:var(--blue-dark)}
+#home{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 100px);overflow:hidden;position:relative}
+.hero-panel{position:relative;overflow:hidden;cursor:pointer;display:flex;align-items:flex-end}
+.panel-bg{position:absolute;inset:0;transition:transform .7s cubic-bezier(.25,.46,.45,.94)}
+.hero-panel:hover .panel-bg{transform:scale(1.04)}
+.panel-left .panel-bg{background:linear-gradient(160deg,#0a2fff 0%,#0820c8 40%,#041080 100%)}
+.panel-right .panel-bg{background:linear-gradient(160deg,#ffe600 0%,#f0c800 50%,#d4aa00 100%)}
+.hero-panel::before{content:'';position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px}
+.panel-num{position:absolute;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:320px;line-height:1;opacity:.06;bottom:-40px;right:-20px;z-index:1;user-select:none}
+.panel-left .panel-num{color:#fff}
+.panel-right .panel-num{color:var(--ink)}
+.panel-icon{position:absolute;font-size:140px;top:50%;left:50%;transform:translate(-50%,-58%);z-index:2;transition:transform .5s ease;filter:drop-shadow(0 20px 60px rgba(0,0,0,.25))}
+.hero-panel:hover .panel-icon{transform:translate(-50%,-62%) scale(1.06)}
+.panel-content{position:relative;z-index:3;padding:40px 44px;width:100%}
+.panel-eyebrow{font-size:9px;letter-spacing:5px;text-transform:uppercase;font-weight:600;margin-bottom:10px;opacity:.7}
+.panel-left .panel-eyebrow{color:var(--yellow)}
+.panel-right .panel-eyebrow{color:var(--blue)}
+.panel-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(48px,6vw,88px);line-height:.92;text-transform:uppercase;margin-bottom:20px}
+.panel-left .panel-title{color:#fff}
+.panel-right .panel-title{color:var(--ink)}
+.panel-cta{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;text-decoration:none;padding:13px 28px;transition:all .25s}
+.panel-left .panel-cta{background:var(--yellow);color:var(--ink)}
+.panel-left .panel-cta:hover{background:#fff;color:var(--blue)}
+.panel-right .panel-cta{background:var(--blue);color:#fff}
+.panel-right .panel-cta:hover{background:var(--ink);color:var(--yellow)}
+.hero-divider{position:absolute;left:50%;top:0;bottom:0;width:3px;background:#fff;z-index:10;transform:translateX(-50%)}
+.ticker{background:var(--yellow);overflow:hidden;padding:13px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.ticker-track{display:flex;width:max-content;animation:tick 22s linear infinite}
+.ticker-item{display:flex;align-items:center;gap:48px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:var(--ink);padding:0 24px}
+.ticker-sep{color:var(--blue);font-size:20px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:100px 48px}
+.s-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px}
+.s-label{font-size:9.5px;letter-spacing:5px;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:12px}
+.s-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(40px,5vw,72px);text-transform:uppercase;line-height:.95;color:var(--ink)}
+.s-title em{font-style:italic;color:var(--blue)}
+.s-link{font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:var(--blue);text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:2px;white-space:nowrap}
+#catalog{background:var(--off)}
+.filters{display:flex;gap:4px;margin-bottom:44px;flex-wrap:wrap}
+.fb{padding:9px 20px;font-family:'Barlow',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;border:2px solid var(--grey);background:#fff;color:var(--mid);cursor:pointer;transition:all .2s}
+.fb:hover{border-color:var(--blue);color:var(--blue)}
+.fb.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.prod-card{background:#fff;overflow:hidden;cursor:pointer;position:relative;display:flex;flex-direction:column}
+.prod-card.featured{grid-column:span 2;grid-row:span 2}
+.prod-visual{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.prod-card:not(.featured) .prod-visual{height:280px}
+.prod-card.featured .prod-visual{height:563px}
+.prod-icon{font-size:80px;transition:transform .5s ease;filter:drop-shadow(0 8px 24px rgba(0,0,0,.15))}
+.prod-card.featured .prod-icon{font-size:140px}
+.prod-card:hover .prod-icon{transform:scale(1.08) translateY(-6px)}
+.bg-blue{background:linear-gradient(145deg,#dce8ff,#b8d0ff)}
+.bg-yellow{background:linear-gradient(145deg,#fff8cc,#ffe066)}
+.bg-offwhite{background:linear-gradient(145deg,#f0f0ee,#e0e0dd)}
+.bg-navy{background:linear-gradient(145deg,#0a2fff,#0010aa)}
+.prod-badge{position:absolute;top:14px;left:14px;background:var(--yellow);color:var(--ink);font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:5px 10px}
+.prod-hover{position:absolute;bottom:0;left:0;right:0;background:var(--blue);padding:14px;transform:translateY(100%);transition:transform .3s ease;display:flex;justify-content:space-between;align-items:center}
+.prod-card:hover .prod-hover{transform:translateY(0)}
+.prod-hover-txt{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#fff;font-weight:700}
+.prod-hover-btn{background:var(--yellow);color:var(--ink);border:none;padding:8px 16px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;cursor:pointer}
+.prod-info{padding:18px 20px 22px}
+.prod-cat{font-size:8.5px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:5px}
+.prod-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.prod-desc{font-size:12.5px;line-height:1.6;color:var(--mid);font-weight:300}
+.prod-tag{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:8.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--blue)}
+.prod-tag::before{content:'';width:16px;height:2px;background:var(--blue)}
+#about{padding:0}
+.about-split{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.about-visual{background:var(--blue);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:60px}
+.about-visual-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0820cc,#0a2fff 50%,#1a40ff)}
+.about-visual-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px}
+.about-big-year{position:absolute;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:220px;color:rgba(255,255,255,.06);bottom:-20px;left:-10px;line-height:1}
+.about-icons{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%}
+.about-icon-card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);padding:28px 24px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;transition:background .3s,transform .3s}
+.about-icon-card:hover{background:rgba(255,230,0,.12);transform:translateY(-4px)}
+.aic-icon{font-size:36px}
+.aic-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:34px;color:var(--yellow);line-height:1}
+.aic-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:600}
+.about-text-block{padding:80px 72px;display:flex;flex-direction:column;justify-content:center}
+.about-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(44px,5vw,76px);text-transform:uppercase;line-height:.93;color:var(--ink);margin-bottom:30px}
+.about-title span{color:var(--blue)}
+.about-body{font-size:15px;line-height:1.9;color:#555;font-weight:300;margin-bottom:18px}
+.about-values{margin-top:32px;border-top:1px solid var(--grey)}
+.av-row{display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid var(--grey)}
+.av-icon{width:38px;height:38px;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.av-text{font-size:13.5px;color:var(--dark)}
+.av-text strong{font-weight:700;color:var(--blue);display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+#contact{background:var(--ink);padding:100px 48px}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.contact-left .s-label{color:var(--yellow)}
+.contact-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(44px,5.5vw,80px);text-transform:uppercase;line-height:.93;color:#fff;margin-bottom:28px}
+.contact-title span{color:var(--yellow)}
+.contact-body{font-size:15px;line-height:1.85;color:#888;font-weight:300;margin-bottom:44px}
+.cinfo-list{border-top:1px solid #222}
+.cinfo{display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid #222}
+.cinfo-icon{width:40px;height:40px;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.cinfo-label{font-size:8.5px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:3px}
+.cinfo-val{font-size:14px;color:#fff}
+.cform{display:flex;flex-direction:column;gap:3px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.fg{display:flex;flex-direction:column}
+.fg label{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--yellow);font-weight:700;padding:14px 18px 0;background:#1a1a1a}
+.fg input,.fg select,.fg textarea{background:#1a1a1a;border:none;border-bottom:2px solid #2a2a2a;color:#fff;font-family:'Barlow',sans-serif;font-size:14px;padding:10px 18px 16px;outline:none;transition:border-color .25s;resize:none}
+.fg input::placeholder,.fg textarea::placeholder{color:#444}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-bottom-color:var(--yellow)}
+.fg select option{background:#1a1a1a}
+.fsub{background:var(--yellow);color:var(--ink);border:none;padding:20px;font-family:'Barlow',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background .25s,transform .2s;margin-top:4px}
+.fsub:hover{background:#fff;transform:translateY(-2px)}
+footer{background:var(--ink);border-top:1px solid #1e1e1e;padding:44px 48px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.footer-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;letter-spacing:4px;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:8px}
+.footer-logo-dot{width:7px;height:7px;background:var(--yellow);border-radius:50%;box-shadow:0 0 0 2px var(--blue)}
+.footer-links{display:flex;gap:28px}
+.footer-links a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#555;text-decoration:none;transition:color .2s;font-weight:600}
+.footer-links a:hover{color:var(--yellow)}
+.footer-copy{font-size:11px;color:#333}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+  #home{grid-template-columns:1fr;height:auto}
+  .hero-panel{height:50vh}
+  .hero-divider{display:none}
+  nav{padding:0 20px}
+  .nav-center{display:none}
+  section,#catalog{padding:72px 20px}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .prod-card.featured{grid-column:span 2;grid-row:span 1}
+  .prod-card.featured .prod-visual{height:260px}
+  .about-split{grid-template-columns:1fr}
+  .about-text-block{padding:60px 28px}
+  .contact-wrap{grid-template-columns:1fr;gap:52px}
+  .frow{grid-template-columns:1fr}
+  footer{padding:36px 20px}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+  .s-head{flex-direction:column;align-items:flex-start;gap:20px}
+}
+</style>
+</head>
+<body>
+<div class="top-bar">Livraison disponible dans toute l'Afrique &nbsp;·&nbsp; <span>Devis gratuit sous 24h</span> &nbsp;·&nbsp; Support technique dans 40+ pays</div>
+<header id="hdr">
+  <nav>
+    <a href="#home" class="logo"><span class="logo-dot"></span>Africa Solaar Energy</a>
+    <ul class="nav-center">
+      <li><a href="#home">Accueil</a></li>
+      <li><a href="#catalog">Catalogue</a></li>
+      <li><a href="#about">À Propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-cta" onclick="goto('contact')">Devis Gratuit</button>
+    </div>
+  </nav>
+</header>
+<section id="home" style="padding:0">
+  <div class="hero-divider"></div>
+  <div class="hero-panel panel-left" onclick="goto('catalog')">
+    <div class="panel-bg"></div>
+    <div class="panel-num">E</div>
+    <div class="panel-icon">⚡</div>
+    <div class="panel-content">
+      <p class="panel-eyebrow">Énergie &amp; Puissance</p>
+      <h1 class="panel-title">Groupes<br>Électrogènes<br>&amp; Solaire</h1>
+      <a href="#catalog" class="panel-cta">Découvrir →</a>
+    </div>
+  </div>
+  <div class="hero-panel panel-right" onclick="goto('catalog')">
+    <div class="panel-bg"></div>
+    <div class="panel-num">A</div>
+    <div class="panel-icon">🚜</div>
+    <div class="panel-content">
+      <p class="panel-eyebrow">Agriculture &amp; Eau</p>
+      <h1 class="panel-title">Tracteurs<br>Pompes<br>&amp; Engins</h1>
+      <a href="#catalog" class="panel-cta">Découvrir →</a>
+    </div>
+  </div>
+</section>
+<div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+<section id="catalog">
+  <div class="s-head reveal">
+    <div>
+      <p class="s-label">Notre Catalogue</p>
+      <h2 class="s-title">Équipements <em>Industriels</em><br>Haute Performance</h2>
+    </div>
+    <a href="#contact" class="s-link">Demander un devis →</a>
+  </div>
+  <div class="filters reveal">
+    <button class="fb on" onclick="filt('all',this)">Tout</button>
+    <button class="fb" onclick="filt('energie',this)">Énergie</button>
+    <button class="fb" onclick="filt('eau',this)">Eau</button>
+    <button class="fb" onclick="filt('agri',this)">Agriculture</button>
+    <button class="fb" onclick="filt('btp',this)">BTP &amp; Mines</button>
+    <button class="fb" onclick="filt('solaire',this)">Solaire</button>
+  </div>
+  <div class="prod-grid reveal" id="grid">
+    <div class="prod-card featured" data-cat="energie">
+      <div class="prod-visual bg-navy"><span class="prod-badge">Bestseller</span><span class="prod-icon">⚡</span><div class="prod-hover"><span class="prod-hover-txt">Demander un devis</span><button class="prod-hover-btn" onclick="goto('contact')">→</button></div></div>
+      <div class="prod-info"><p class="prod-cat">Énergie</p><h3 class="prod-name">Groupes Électrogènes</h3><p class="prod-desc">Diesel silencieux et open-frame, de 5 kVA à 2 000 kVA. Régimes secours, principal et continu.</p><span class="prod-tag">5 kVA – 2 000 kVA</span></div>
+    </div>
+    <div class="prod-card" data-cat="eau">
+      <div class="prod-visual bg-yellow"><span class="prod-icon">💧</span><div class="prod-hover"><span class="prod-hover-txt">Demander un devis</span><button class="prod-hover-btn" onclick="goto('contact')">→</button></div></div>
+      <div class="prod-info"><p class="prod-cat">Eau</p><h3 class="prod-name">Pompes à Eau</h3><p class="prod-desc">Submersibles, centrifuges, solaires — irrigation, forages et usage municipal.</p><span class="prod-tag">Solaire &amp; Diesel</span></div>
+    </div>
+    <div class="prod-card" data-cat="agri">
+      <div class="prod-visual bg-offwhite"><span class="prod-icon">🚜</span><div class="prod-hover"><span class="prod-hover-txt">Demander un devis</span><button class="prod-hover-btn" onclick="goto('contact')">→</button></div></div>
+      <div class="prod-info"><p class="prod-cat">Agriculture</p><h3 class="prod-name">Tracteurs &amp; Motoculteurs</h3><p class="prod-desc">2 et 4 roues motrices avec systèmes d'attelage pour toutes exploitations.</p><span class="prod-tag">4RM Disponible</span></div>
+    </div>
+    <div class="prod-card" data-cat="btp">
+      <div class="prod-visual bg-blue"><span class="prod-badge">Nouveau</span><span class="prod-icon">🏗️</span><div class="prod-hover"><span class="prod-hover-txt">Demander un devis</span><button class="prod-hover-btn" onclick="goto('contact')">→</button></div></div>
+      <div class="prod-info"><p class="prod-cat">BTP &amp; Mines</p><h3 class="prod-name">Excavatrices</h3><p class="prod-desc">Mini et grandes excavatrices pour chantiers de construction et mines.</p><span class="prod-tag">Site &amp; Route</span></div>
+    </div>
+    <div class="prod-card" data-cat="solaire">
+      <div class="prod-visual bg-yellow"><span class="prod-icon">☀️</span><div class="prod-hover"><span class="prod-hover-txt">Demander un devis</span><button class="prod-hover-btn" onclick="goto('contact')">→</button></div></div>
+      <div class="prod-info"><p class="prod-cat">Solaire</p><h3 class="prod-name">Systèmes Solaires</h3><p class="prod-desc">Kits off-grid et hybrides avec stockage batterie pour tous usages.</p><span class="prod-tag">Hors Réseau</span></div>
+    </div>
+    <div class="prod-card" data-cat="btp">
+      <div class="prod-visual bg-offwhite"><span class="prod-icon">🛞</span><div class="prod-hover"><span class="prod-hover-txt">Demander un devis</span><button class="prod-hover-btn" onclick="goto('contact')">→</button></div></div>
+      <div class="prod-info"><p class="prod-cat">BTP</p><h3 class="prod-name">Compacteurs &amp; Rouleaux</h3><p class="prod-desc">Plaques vibrantes et rouleaux pour routes et fondations.</p><span class="prod-tag">Haute Densité</span></div>
+    </div>
+    <div class="prod-card" data-cat="agri">
+      <div class="prod-visual bg-navy"><span class="prod-icon">🌾</span><div class="prod-hover"><span class="prod-hover-txt">Demander un devis</span><button class="prod-hover-btn" onclick="goto('contact')">→</button></div></div>
+      <div class="prod-info"><p class="prod-cat">Agriculture</p><h3 class="prod-name">Moissonneuses &amp; Pulvérisateurs</h3><p class="prod-desc">Matériel de récolte et traitement pour grandes exploitations agricoles.</p><span class="prod-tag">Haut Rendement</span></div>
+    </div>
+  </div>
+</section>
+<section id="about" style="padding:0">
+  <div class="about-split">
+    <div class="about-visual reveal">
+      <div class="about-visual-bg"></div>
+      <div class="about-visual-grid"></div>
+      <div class="about-big-year">2009</div>
+      <div class="about-icons">
+        <div class="about-icon-card"><span class="aic-icon">🌍</span><span class="aic-num">40+</span><span class="aic-label">Pays Couverts</span></div>
+        <div class="about-icon-card"><span class="aic-icon">⚙️</span><span class="aic-num">5K+</span><span class="aic-label">Unités Déployées</span></div>
+        <div class="about-icon-card"><span class="aic-icon">🏆</span><span class="aic-num">15+</span><span class="aic-label">Ans d'Expérience</span></div>
+        <div class="about-icon-card"><span class="aic-icon">🤝</span><span class="aic-num">200+</span><span class="aic-label">Clients Actifs</span></div>
+      </div>
+    </div>
+    <div class="about-text-block reveal">
+      <p class="s-label">Qui Sommes-Nous</p>
+      <h2 class="about-title">Le Partenaire<br><span>Énergétique</span><br>de l'Afrique</h2>
+      <p class="about-body">Fondée en 2009, Africa Solaar Energy est née d'une conviction simple : l'accès à l'énergie et à l'eau fiables ne devrait pas être un privilège. Nous approvisionnons, distribuons et maintenons des équipements industriels de premier ordre.</p>
+      <p class="about-body">Avec un réseau panafricain et des ingénieurs certifiés sur le terrain, nous livrons des solutions complètes soutenues par un support technique local.</p>
+      <div class="about-values">
+        <div class="av-row"><div class="av-icon">✅</div><div class="av-text"><strong>Fiabilité</strong>Chaque unité passe une inspection pré-livraison rigoureuse.</div></div>
+        <div class="av-row"><div class="av-icon">🛠️</div><div class="av-text"><strong>Support Local</strong>Techniciens et pièces disponibles dans 40+ pays.</div></div>
+        <div class="av-row"><div class="av-icon">♻️</div><div class="av-text"><strong>Durabilité</strong>Solutions solaires pour réduire l'empreinte carbone.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left reveal">
+      <p class="s-label">Contactez-Nous</p>
+      <h2 class="contact-title">Propulsons<br><span>Votre</span><br>Projet</h2>
+      <p class="contact-body">Notre équipe est prête à vous conseiller et livrer. Réponse garantie sous 24h.</p>
+      <div class="cinfo-list">
+        <div class="cinfo"><div class="cinfo-icon">📍</div><div><p class="cinfo-label">Siège Social</p><p class="cinfo-val">Nairobi Business Park, Kenya</p></div></div>
+        <div class="cinfo"><div class="cinfo-icon">📞</div><div><p class="cinfo-label">Téléphone</p><p class="cinfo-val">+254 700 000 000</p></div></div>
+        <div class="cinfo"><div class="cinfo-icon">✉️</div><div><p class="cinfo-label">Email</p><p class="cinfo-val">info@africasolaarenergy.com</p></div></div>
+        <div class="cinfo"><div class="cinfo-icon">🕐</div><div><p class="cinfo-label">Horaires</p><p class="cinfo-val">Lun – Ven, 8h00 – 18h00 EAT</p></div></div>
+      </div>
+    </div>
+    <div class="cform reveal">
+      <div class="frow">
+        <div class="fg"><label>Prénom</label><input type="text" placeholder="Jean"/></div>
+        <div class="fg"><label>Nom</label><input type="text" placeholder="Dupont"/></div>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="vous@entreprise.com"/></div>
+      <div class="fg"><label>Téléphone</label><input type="tel" placeholder="+33 ou +254…"/></div>
+      <div class="fg"><label>Pays</label><input type="text" placeholder="France, Côte d'Ivoire…"/></div>
+      <div class="fg">
+        <label>Produit Souhaité</label>
+        <select>
+          <option value="">Sélectionner…</option>
+          <option>Groupes Électrogènes</option>
+          <option>Pompes à Eau</option>
+          <option>Tracteurs</option>
+          <option>Excavatrices</option>
+          <option>Systèmes Solaires</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="fg"><label>Message</label><textarea rows="4" placeholder="Décrivez votre projet…"></textarea></div>
+      <button class="fsub" id="fsub" onclick="sendForm()">Envoyer ma demande →</button>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><span class="footer-logo-dot"></span>Africa Solaar Energy</div>
+    <div class="footer-links">
+      <a href="#home">Accueil</a>
+      <a href="#catalog">Catalogue</a>
+      <a href="#about">À Propos</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p class="footer-copy">© 2025 Africa Solaar Energy. Tous droits réservés.</p>
+  </div>
+</footer>
+<script>
+const hdr=document.getElementById('hdr');
+window.addEventListener('scroll',()=>hdr.classList.toggle('shadow',scrollY>40));
+const words=['Groupes Électrogènes','Pompes à Eau','Tracteurs','Énergie Solaire','Excavatrices','Moissonneuses','Compacteurs','Livraison Panafricaine','Devis Sous 24h'];
+const row=words.map(w=>`<div class="ticker-item"><span class="ticker-sep">✦</span>${w}</div>`).join('');
+document.getElementById('ticker').innerHTML=row+row;
+const els=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');io.unobserve(x.target)}}),{threshold:.1});
+els.forEach(e=>io.observe(e));
+function filt(cat,btn){document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('.prod-card').forEach(c=>{c.style.display=(cat==='all'||c.dataset.cat===cat)?'flex':'none'})}
+function goto(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function sendForm(){const b=document.getElementById('fsub');b.textContent='✓ Message envoyé — Réponse sous 24h!';b.style.background='#1a8a3a';b.style.color='#fff';setTimeout(()=>{b.textContent='Envoyer ma demande →';b.style.background='';b.style.color=''},5000)}
+</script>
+</body>
+</html>
